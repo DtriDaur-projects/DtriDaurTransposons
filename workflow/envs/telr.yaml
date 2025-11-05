@@ -1,0 +1,7 @@
+name: telr
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - telr=1.1

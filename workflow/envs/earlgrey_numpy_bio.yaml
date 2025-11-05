@@ -1,0 +1,9 @@
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - earlgrey=4.3.0
+  - repeatmodeler=2.0.5
+  - numpy
+  - biopython

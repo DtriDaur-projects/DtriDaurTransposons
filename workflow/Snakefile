@@ -1,0 +1,47 @@
+from snakemake.utils import min_version
+
+min_version("9.4.0")
+
+SP = ["daur","dtri"]
+
+configfile: "config/config.yaml"
+
+include: "rules/earlgrey.smk"
+include: "rules/heliano.smk"
+include: "rules/hite.smk"
+include: "rules/transposonpsi.smk"
+include: "rules/telomeres.smk"
+include: "rules/bundle.smk"
+
+
+
+rule all:
+    input:
+        rules.bundle.input,
+        
+rule hite_dummy:
+    """
+    some containers take more mem than is allowd on login nodes.
+    """
+    output:
+        "results/hite_singularity.done"
+    singularity:
+        config.get("HITE_CONTAINER")
+    shell:
+        "touch {output}"
+
+rule tpi_dummy:
+    """
+    some containers take more mem than is allowd on login nodes.
+    """
+    output:
+        "results/tpi_singularity.done"
+    singularity:
+        config.get("TRANSPOSONPSI_CONTAINER")
+    shell:
+        "touch {output}"
+
+rule singularity_dummies:
+    input:
+        rules.hite_dummy.output,
+        rules.tpi_dummy.output,
