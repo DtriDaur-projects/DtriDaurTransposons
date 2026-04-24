@@ -3,8 +3,8 @@
 # -----------------------------------------------------------------------------
 
 ASSEMBLIES:
-  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/assembly/final/daur/daur_genome.nonPanSN.fasta
-  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/assembly/final/dtri/dtri_genome.nonPanSN.fasta
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/assembly/final/daur/daur_genome.nonPanSN.fasta
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/assembly/final/dtri/dtri_genome.nonPanSN.fasta
 
 # this is just for getting earlgrey to properly set up TE libraries
 # only the first seq is used
