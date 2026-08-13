@@ -112,7 +112,7 @@ rule repeatmasker_jaes_htt:
     shell:
         """
         cp {input.g} {output.g}
-        RepeatMasker -pa {threads} \
+        pixi run -e repeatmask RepeatMasker -pa {threads} \
             -lib {input.repeats} -gff \
             -dir {params.dir} \
             {output.g}

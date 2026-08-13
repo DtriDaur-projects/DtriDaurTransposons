@@ -1,24 +1,64 @@
 ## Dependencies
 
-Snakemake
-conda
-singularity
 
-All specific deps are handled by the workflow
+Most deps are installed via pixi.
+
+See lockfile for version details.
+
+Important stuff (infrastructural, for actually running the workflow) are as follows: 
+
+- pixi v0.59.0 (deps below are managed via pixi)
+- snakemake
+- snakemake-executor-plugin-slurm (if running on slurm system)
+
+Some other dependencies must be installed outside of pixi.
+
+- apptainer/singularity
 
 
-Some docker container build steps and env creation steps are memory intensive and won't work on amarel's login nodes. Unfortunately, running snakemake instances in interactive jobs leads to very odd and unpredictable behavior.
-
-If you encounter this, instead, run the following in an interactive job before running the workflow as intended on a login node.
+## pixi setup
 
 ```
-snakemake singularity_dummies
+# first time developing the project
+pixi init
+pixi project channel add conda-forge
+pixi project channel add bioconda
+pixi config set --local run-post-link-scripts insecure
+pixi add <pkgs>
 
-snakemake --conda-create-envs-only --use-conda
+# subsequent use
+pixi install
+pixi shell
 ```
 
-## Running on Amarel
+
+## run
+
+Dfam must be downloaded and configured for recent EarlGrey versions. First run only the rule earlgrey_dummy to configure per Earlgrey installation instructions.
 
 ```
-snakemake --use-conda --use-singularity --use-envmodules --executor slurm --default-resources slurm_partition=genetics_1 --jobs 100 -kpn
+snakemake earlgrey_setup --executor slurm --default-resources slurm_partition=main-redhat --jobs 100 --latency-wait 12 -kpn
+```
+
+Then run configure_dfam40.sh, which should have appeared in the working directory.
+
+```
+bash configure_dfam40.sh
+
+# prompt 1: enter 1,2,3 (root, curated consensus, curated profile hmm)
+# prompt 2: enter 0,4 (root, diptera)
+```
+
+Then check `ls .pixi/envs/repeatmask/share/famdb-3.0.0/Libraries/famdb/` to confirm the libraries have appeared.
+
+```
+ln -s $(realpath .pixi/envs/repeatmask/share/famdb-3.0.0/Libraries/famdb) .pixi/envs/repeatmask/share/RepeatMasker/Libraries/
+```
+
+After that setup is complete, the actual run can begin.
+
+```
+pixi shell
+
+snakemake --executor slurm --default-resources slurm_partition=main-redhat --jobs 100 --latency-wait 12 -kpn
 ```

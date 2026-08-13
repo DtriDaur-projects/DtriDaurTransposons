@@ -11,8 +11,8 @@ rule transposonpsi_genome:
         bestgff3 = "results/transposonPSI-genome/{species}/{species}.genome.fasta.TPSI.allHits.chains.bestPerLocus.gff3",
         log = "results/transposonPSI-genome/{species}/formatdb.log",
         log2 = "results/transposonPSI-genome/{species}/transposonPSI.log",
-    singularity:
-        config.get("TRANSPOSONPSI_CONTAINER")
+    #singularity:
+    #    config.get("TRANSPOSONPSI_CONTAINER")
     resources:
         runtime=120,
         mem_mb=12000,
