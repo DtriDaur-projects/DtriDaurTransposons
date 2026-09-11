@@ -272,7 +272,7 @@ rule make_transposon_lookup_and_anno:
 
 rule annotate_cons_seqs_with_orfs:
     input:
-        fa = rules.rename_split_combine_earlgrey_libraries.output.denovo_no_rrna_trna,
+        fa = "results/earlgrey-renamed/{species}_denovo.no_rrna_trna.fasta",
     output:
         tmpfasta = temp("results/transposonPSI/{species}/{species}.consensus.fasta"),
         allhits = "results/transposonPSI/{species}/{species}.consensus.fasta.TPSI.allHits",
