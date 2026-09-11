@@ -1,6 +1,10 @@
 # ----------------------------------------------------------------------------
 # collect transposon results
 # ----------------------------------------------------------------------------
+rule step1:
+    input:
+        expand(rules.earlgrey.output,species=SP),
+
 rule collect_earlgrey_results:
     input:
         expand(rules.earlgrey.output,species=SP),

@@ -119,7 +119,7 @@ environments:
       - conda: https://conda.anaconda.org/bioconda/noarch/perl-xml-dom-xpath-0.14-pl5321hdfd78af_2.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/perl-xml-regexp-0.04-pl5321hdfd78af_3.tar.bz2
       - conda: https://conda.anaconda.org/bioconda/noarch/perl-xml-xpathengine-0.14-pl5321hdfd78af_3.tar.bz2
-      - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-9.24.0-hdfd78af_0.conda
+      - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-9.26.0-hdfd78af_0.conda
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-2.7.1-pyhdfd78af_0.conda
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-jobstep-0.4.0-pyhdfd78af_0.conda
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-interface-common-1.23.0-pyhdfd78af_1.conda
@@ -128,7 +128,7 @@ environments:
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-interface-report-plugins-1.3.0-pyhd4c3c12_0.conda
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-interface-scheduler-plugins-2.0.2-pyhd4c3c12_0.conda
       - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-interface-storage-plugins-4.4.1-pyh84498cf_0.conda
-      - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-minimal-9.24.0-pyhdfd78af_0.conda
+      - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-minimal-9.26.0-pyhdfd78af_0.conda
       - conda: https://conda.anaconda.org/bioconda/noarch/transposonpsi-1.0.0-hdfd78af_3.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/argtable2-2.13-hd590300_1004.conda
@@ -3761,23 +3761,23 @@ packages:
     - repeatmodeler >=2.0.9,<3.0a0
   size: 291030
   timestamp: 1784878265121
-- conda: https://conda.anaconda.org/bioconda/noarch/snakemake-9.24.0-hdfd78af_0.conda
-  sha256: cd59b29c0e45e946f3ced2e0f705bb64fd62b3f2e581ea3409ee775c30ff950b
-  md5: 2d062837bd9fe3051c849d76e504b622
+- conda: https://conda.anaconda.org/bioconda/noarch/snakemake-9.26.0-hdfd78af_0.conda
+  sha256: 132868a92264246ced91046a77e3b2c2b065648bec0a4bcb6176c3b1b72bb0f2
+  md5: 5fa67ef4f931c9952e6c61f1f4eb1203
   depends:
   - eido
-  - pandas <4
+  - pandas <3
   - peppy
   - pygments
   - slack_sdk
-  - snakemake-minimal 9.24.0.*
+  - snakemake-minimal 9.26.0.*
   license: MIT
   license_family: MIT
   run_exports:
     weak:
-    - snakemake >=9.24.0,<10.0a0
-  size: 11323
-  timestamp: 1785415871949
+    - snakemake >=9.26.0,<10.0a0
+  size: 11298
+  timestamp: 1787736256719
 - conda: https://conda.anaconda.org/bioconda/noarch/snakemake-executor-plugin-slurm-2.7.1-pyhdfd78af_0.conda
   sha256: 68962051fc8f68c8fb3e6a57635c92226ff95841e4649e5acdd3fca770dff16f
   md5: d11d20e557970783b9dbc68d36d3c37a
@@ -3893,9 +3893,9 @@ packages:
     - snakemake-interface-storage-plugins >=4.4.1,<5.0a0
   size: 22783
   timestamp: 1773699846635
-- conda: https://conda.anaconda.org/bioconda/noarch/snakemake-minimal-9.24.0-pyhdfd78af_0.conda
-  sha256: 16ae4420640a9371f2b9fb765c41366c4d10047673f2436cd24c98f7fb5b9f41
-  md5: 50ee75e6f327e2cf8dfee353d51de513
+- conda: https://conda.anaconda.org/bioconda/noarch/snakemake-minimal-9.26.0-pyhdfd78af_0.conda
+  sha256: 6dba061654b61a877186686c0b6b9362671b221c190f23b886f03d1d260f3bd4
+  md5: 2551648909bd5bc405724553e40e16e5
   depends:
   - conda-inject >=1.3.1,<2.0
   - configargparse
@@ -3933,9 +3933,9 @@ packages:
   license_family: MIT
   run_exports:
     weak:
-    - snakemake-minimal >=9.24.0,<10.0a0
-  size: 889852
-  timestamp: 1785415869337
+    - snakemake-minimal >=9.26.0,<10.0a0
+  size: 889864
+  timestamp: 1787736254192
 - conda: https://conda.anaconda.org/bioconda/noarch/tesorter-1.5.1-pyhdfd78af_0.conda
   sha256: 869145483d4b99bf1938eef77ae63575666289557571af46eff9fb82c4716dce
   md5: 835d3eac745d09d6eb9c20345159b4da

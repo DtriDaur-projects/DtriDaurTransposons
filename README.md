@@ -34,15 +34,16 @@ pixi shell
 
 ## run
 
-Dfam must be downloaded and configured for recent EarlGrey versions. First run only the rule earlgrey_dummy to configure per Earlgrey installation instructions.
+Dfam must be downloaded and configured for recent EarlGrey versions. First run only the rule earlgrey_setup to configure per Earlgrey installation instructions.
 
 ```
-snakemake earlgrey_setup --executor slurm --default-resources slurm_partition=main-redhat --jobs 100 --latency-wait 12 -kpn
+snakemake earlgrey_setup --executor slurm --default-resources slurm_partition=main --jobs 100 --latency-wait 12 -kpn
 ```
 
 Then run configure_dfam40.sh, which should have appeared in the working directory.
 
 ```
+pixi shell -e repeatmask
 bash configure_dfam40.sh
 
 # prompt 1: enter 1,2,3 (root, curated consensus, curated profile hmm)
@@ -55,10 +56,18 @@ Then check `ls .pixi/envs/repeatmask/share/famdb-3.0.0/Libraries/famdb/` to conf
 ln -s $(realpath .pixi/envs/repeatmask/share/famdb-3.0.0/Libraries/famdb) .pixi/envs/repeatmask/share/RepeatMasker/Libraries/
 ```
 
-After that setup is complete, the actual run can begin.
+After that setup is complete, the actual run can begin. This includes a test run of earlgrey.
 
 ```
 pixi shell
 
-snakemake --executor slurm --default-resources slurm_partition=main-redhat --jobs 100 --latency-wait 12 -kpn
+snakemake step1 --executor slurm --default-resources slurm_partition=main --jobs 100 --latency-wait 12 -kpn
+```
+
+After that is complete and all earlgrey results have been inspected to ensure no cryptic errors occurred during earlgrey's run, follow with:
+
+```
+pixi shell
+
+snakemake --executor slurm --default-resources slurm_partition=main --jobs 100 --latency-wait 12 -kpn
 ```

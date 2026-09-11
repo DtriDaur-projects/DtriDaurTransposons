@@ -6,3 +6,4 @@ results/
 !.pixi/config.toml
 configure_dfam40.sh
 d*_genome*fasta*
+d*_genome*fa*

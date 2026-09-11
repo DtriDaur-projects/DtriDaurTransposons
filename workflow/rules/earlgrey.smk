@@ -12,7 +12,7 @@ rule earlgrey_setup:
     threads:
         1
     resources:
-        runtime=6,
+        runtime=12,
         mem_mb=12000,
         cpus_per_task=1,
     log:
@@ -63,7 +63,8 @@ checkpoint earlgrey:
         rules.earlgrey_dummy.output[0],
         g = lambda wc: config.get("ASSEMBLIES").get(wc.species)
     output:
-        touch("results/earlgrey/{species}.done")
+        dne = touch("results/earlgrey/{species}.done"),
+        odir = directory("results/earlgrey/{species}_EarlGrey/{species}_summaryFiles")
     params:
         opat = "results/earlgrey/{species}_EarlGrey/{species}_"
         #directory(multiext("results/earlgrey/{species}_EarlGrey/{species}_","Database","summaryFiles","RepeatLandscape")),
@@ -118,8 +119,12 @@ rule rename_split_combine_earlgrey_libraries:
     We also create versions without rRNA and tRNA sequences because they aren't really TEs and we have tRNAscan and barrnap for this.
     """
     input:
-        daur = rules.earlgrey.params.opat.format(species="daur") + "summaryFiles/daur-families.fa.strained",
-        dtri = rules.earlgrey.params.opat.format(species="dtri") + "summaryFiles/dtri-families.fa.strained",
+        daur = rules.earlgrey.output.odir.format(species="daur") + "/daur-families.fa.strained",
+        dtri = rules.earlgrey.output.odir.format(species="dtri") + "/dtri-families.fa.strained",
+        #daur = rules.earlgrey.params.opat.format(species="daur") + "summaryFiles/daur-families.fa.strained",
+        #dtri = rules.earlgrey.params.opat.format(species="dtri") + "summaryFiles/dtri-families.fa.strained",
+        #daur = rules.earlgrey.params.opat.format(species="daur") +"summaryFiles/daur.softmasked.fasta",
+        #dtri = rules.earlgrey.params.opat.format(species="dtri") +"summaryFiles/dtri.softmasked.fasta",
     output:
         denovo = "results/earlgrey-renamed/earlgrey_denovo.fasta",
         daur_denovo = "results/earlgrey-renamed/daur_denovo.fasta",
@@ -200,8 +205,8 @@ rule make_transposon_lookup_and_anno:
     output:
         tsv="results/earlgrey-renamed/transposon_lookup.tsv.gz",
         classes = "results/earlgrey-renamed/transposon_classes.tsv.gz",
-        daur_earlgrey_gtf = "results/earlgrey-renamed/daur.earlgrey.gtf",
-        dtri_earlgrey_gtf = "results/earlgrey-renamed/dtri.earlgrey.gtf",
+        daur_earlgrey_gff3 = "results/earlgrey-renamed/daur.earlgrey.gff3",
+        dtri_earlgrey_gff3 = "results/earlgrey-renamed/dtri.earlgrey.gff3",
         daur_gtf = "results/earlgrey-renamed/daur.repeats.gtf",
         dtri_gtf = "results/earlgrey-renamed/dtri.repeats.gtf",
         daur_bed = "results/earlgrey-renamed/daur.repeats.bed",
@@ -211,7 +216,7 @@ rule make_transposon_lookup_and_anno:
         mem_mb=8000,
         cpus_per_task=1,
     script:
-        "../scripts/transposons/make_transposon_lookup_v2.R"
+        "../scripts/transposons/make_transposon_lookup_v3.R"
 
 # rule get_per_insertion_sequences:
 #     """
@@ -278,7 +283,7 @@ rule annotate_cons_seqs_with_orfs:
         log = "results/transposonPSI/{species}/formatdb.log",
         log2 = "results/transposonPSI/{species}/transposonPSI.log",
     resources:
-        runtime=120,
+        runtime=240,
         mem_mb=12000,
         cpus_per_task=1,
     shell:

@@ -3,8 +3,8 @@
 # -----------------------------------------------------------------------------
 
 ASSEMBLIES:
-  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurAsmSpotCheck/results/addback/daur_genome.addback.fasta
-  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurAsmSpotCheck/results/addback/dtri_genome.addback.fasta
+  daur: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurAsmSpotCheck/results/final/daur_genome.fa
+  dtri: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurAsmSpotCheck/results/final/dtri_genome.fa
 
 # this is just for getting earlgrey to properly set up TE libraries
 # only the first seq is used
